@@ -13,10 +13,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api/chatbot': {
-        target: 'https://aravindh-stack.app.n8n.cloud',
+        // Frontend calls /api/chatbot -> proxied to local n8n webhook
+        target: 'http://localhost:5678',
         changeOrigin: true,
-        secure: true,
-        rewrite: (path) => path.replace(/^\/api\/chatbot/, '/webhook/chat'),
+        secure: false, // local HTTP, no TLS
+        rewrite: (path) => path.replace(/^\/api\/chatbot/, '/webhook/chatbot'),
       },
     },
   },

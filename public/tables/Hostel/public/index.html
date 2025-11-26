@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel - Activity Report</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-left">
+            <div class="logo-container">
+                <img src="images/favicon-9.jpg" alt="Sri Shanmugha Logo" class="logo-img">
+                <div class="text-group">
+                    <span class="brand-main">SRI SHANMUGHA</span>
+                    <span class="brand-sub">EDUCATIONAL INSTITUTIONS</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="logo-right">
+            <div class="logo-container right-align">
+                <button
+                    type="button"
+                    onclick="window.location.href='/';"
+                    style="
+                        margin-right: 16px;
+                        padding: 6px 12px;
+                        border-radius: 999px;
+                        border: 1px solid #e5e7eb;
+                        background: #ffffff;
+                        color: #111827;
+                        font-size: 12px;
+                        cursor: pointer;
+                    "
+                >
+                    Back
+                </button>
+                <div class="text-group">
+                    <span class="brand-main">aakam 360</span>
+                    <span class="brand-sub">innovate and inspire</span>
+                </div>
+                <img src="images/aakam360_logo.jpeg" alt="Aakam 360 Logo" class="logo-img">
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="card">
+            
+            <h1 class="main-page-title">HOSTEL</h1>
+
+            <div class="section-header">
+                <h3>SELECT FREQUENCY</h3>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="toggleForm(this, 'daily')">Daily</button>
+                    <button class="tab-btn" onclick="toggleForm(this, 'weekly')">Weekly</button>
+                    <button class="tab-btn" onclick="toggleForm(this, 'monthly')">Monthly</button>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <form action="/submit" method="POST">
+                
+                <h2 class="form-title" id="form-title">Daily Activity Report</h2>
+                <input type="hidden" name="frequency" id="frequency-input" value="Daily">
+
+                <div id="daily-section">
+                    <div class="form-group">
+                        <label>No. of vehicle pickups today:</label>
+                        <input type="number" name="vehicle_pickups" placeholder="Enter number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>No. of hospital visiting forms:</label>
+                        <input type="number" name="hospital_forms" placeholder="Enter number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hostel Warden Availability:</label>
+                        <select name="warden_availability">
+                            <option value="Available">Available</option>
+                            <option value="Not Available">Not Available</option>
+                        </select>
+                    </div>
+
+                     <div class="form-group">
+                        <label>Mess Team Availability:</label>
+                        <select name="mess_team">
+                            <option value="Available">Available</option>
+                            <option value="Not Available">Not Available</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Food Issues / Complaints:</label>
+                        <textarea name="complaints" rows="3" placeholder="Describe any issues..."></textarea>
+                    </div>
+                </div>
+
+                <div id="weekly-section" style="display: none;">
+                    <div class="form-group">
+                        <label>Weekly Student Meeting:</label>
+                        <select name="student_meeting">
+                            <option value="Conducted">Conducted</option>
+                            <option value="Not Conducted">Not Conducted</option>
+                            <option value="Postponed">Postponed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Review of Weekly Maintenance:</label>
+                        <select name="maintenance_update">
+                            <option value="Updated">Updated</option>
+                            <option value="Not Updated">Not Updated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-common">
+                     <hr class="divider">
+                     <div class="form-group">
+                        <label>Impact Level:</label>
+                        <select name="impact_level">
+                            <option value="No Impact">No Impact</option>
+                            <option value="Minor impact">Minor impact</option>
+                            <option value="High impact">High impact (Attn Required!)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 30px;">
+                    <button type="submit" class="submit-btn">SUBMIT REPORT</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleForm(btn, type) {
+            // 1. Button Style Change
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // 2. Title Change
+            const title = type.charAt(0).toUpperCase() + type.slice(1);
+            document.getElementById('form-title').innerText = title + " Activity Report";
+            document.getElementById('frequency-input').value = title;
+
+            // 3. Section Hide/Show
+            const dailySec = document.getElementById('daily-section');
+            const weeklySec = document.getElementById('weekly-section');
+
+            if (type === 'daily') {
+                dailySec.style.display = 'block';
+                weeklySec.style.display = 'none';
+            } else if (type === 'weekly') {
+                dailySec.style.display = 'none';
+                weeklySec.style.display = 'block';
+            } else {
+                dailySec.style.display = 'none';
+                weeklySec.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

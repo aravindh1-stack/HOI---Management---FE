@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Safety Report (PDF format)</title>
+  <style>
+    /* Original UI preserved */
+    body {
+      font-family: "Segoe UI", "Roboto", Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg,#094a57 0%,#00838f 100%);
+      min-height: 100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    header{
+      background:#263238;color:#fff;width:100%;padding:15px 40px;
+      box-shadow:0 4px 10px rgba(0,0,0,.2);box-sizing:border-box;
+      display:flex;justify-content:space-between;align-items:center;
+      border-bottom:3px solid #00bcd4;
+      position:fixed;top:0;left:0;right:0;z-index:9999;backdrop-filter:blur(4px);
+    }
+    .logo-img{height:50px;width:auto;object-fit:contain;border-radius:4px}
+    .header-left{display:flex;align-items:center;gap:15px}
+    .header-left .text-content{display:flex;flex-direction:column}
+    .header-left h1{margin:0;font-size:20px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.2}
+    .header-left h3{margin:0;font-size:12px;color:#b0bec5;letter-spacing:1px}
+    .header-right{display:flex;align-items:center;gap:15px;text-align:right}
+    .header-right .text-content{display:flex;flex-direction:column;align-items:flex-end}
+    .header-right h2{margin:0;font-size:24px;font-weight:800;color:#fff}
+    .header-right span{font-size:12px;color:#cfd8dc}
+    .container{
+      width:90%;max-width:800px;margin:40px auto;background:#fff;padding:30px;border-radius:8px;
+      box-shadow:0 10px 30px rgba(0,0,0,.3);border-top:5px solid #00838f;
+      margin-top:calc(40px + 80px);
+    }
+    @media (max-width:680px){ .container{ margin-top:calc(20px + 80px) } }
+    .section-title{ font-size:18px;font-weight:700;color:#006064;margin-bottom:20px;border-bottom:2px solid #e0f7fa;padding-bottom:10px;text-transform:uppercase }
+    .freq-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+    .freq-btn{flex:1;padding:12px;border:none;background:#eceff1;color:#455a64;cursor:pointer;border-radius:4px;font-weight:600;font-size:14px;transition:all .2s}
+    .freq-btn:hover{background:#cfd8dc}
+    .freq-btn.active{background:#00838f;color:#fff;box-shadow:0 4px 8px rgba(0,131,143,.25)}
+    .form-section{display:none;animation:fadeIn .45s}
+    label{display:block;margin-top:16px;font-weight:600;color:#37474f;font-size:14px}
+    .input-field,.input-select,.form-check-group{
+      width:100%;padding:12px;margin-top:8px;border:1px solid #cfd8dc;border-radius:4px;box-sizing:border-box;font-size:15px;background:#fafafa;
+      display:flex;gap:16px;flex-wrap:wrap;
+    }
+    .form-check-group label{margin-top:0;font-weight:normal;display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:0;color:#37474f}
+    .form-check-group input[type="radio"], .form-check-group input[type="checkbox"]{width:auto;margin:0}
+    .submit-btn{margin-top:24px;width:100%;padding:14px;background:#006064;color:#fff;border:none;border-radius:4px;font-size:16px;font-weight:700;cursor:pointer;text-transform:uppercase}
+    .submit-btn:hover{background:#004d40}
+    @keyframes fadeIn{ from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+    /* small helper for two-column rows */
+    .row { display:flex; gap:16px; }
+    .col { flex:1; min-width:160px; }
+    .note-link { margin-bottom:12px; display:inline-block; color:#006064; font-weight:600; text-decoration:none }
+  </style>
+</head>
+<body>
+
+    <header>
+      <div class="header-left">
+        <img src="favicon.ico" alt="College Logo" class="logo-img">
+        <div class="text-content">
+          <h1>SRI SHANMUGHA</h1>
+          <h3>EDUCATIONAL INSTITUTIONS</h3>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button
+          type="button"
+          onclick="window.location.href='/'"
+          style="
+            margin-right: 16px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #111827;
+            font-size: 12px;
+            cursor: pointer;
+          "
+        >
+          Back
+        </button>
+        <div class="text-content">
+          <h2>aakam 360</h2>
+          <span>innovate and inspire</span>
+        </div>
+        <img src="aakam360_logo.jpeg" alt="Aakam 360 Logo" class="logo-img">
+      </div>
+    </header>
+
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="section-title">SAFETY REPORT</div>
+      <!-- link to your uploaded PDF (local path) -->
+    </div>
+
+    <div class="freq-buttons" role="tablist" aria-label="Report frequency tabs">
+      <button type="button" class="freq-btn" data-target="daily">Daily</button>
+      <button type="button" class="freq-btn" data-target="weekly">Weekly</button>
+      <button type="button" class="freq-btn active" data-target="monthly">Monthly</button>
+      <button type="button" class="freq-btn" data-target="yearly">Yearly</button>
+    </div>
+
+    <div id="forms-container">
+
+      <!-- DAILY (expanded to match PDF fields exactly) -->
+      <div id="daily" class="form-section" aria-hidden="true" style="display:none">
+        <h3>DAILY CHECKLIST</h3>
+
+        <label>CCTV — Overall</label>
+        <div class="form-check-group" role="radiogroup" aria-label="CCTV working overall">
+          <label><input type="radio" name="cctv_working" value="Yes" /> Yes</label>
+          <label><input type="radio" name="cctv_working" value="No" /> No</label>
+        </div>
+
+        <label>CCTV — Areas OK (select applicable)</label>
+        <div class="form-check-group" aria-label="CCTV areas">
+          <label><input type="checkbox" name="cctv_areas" value="Common Area OK" /> Common Area OK</label>
+          <label><input type="checkbox" name="cctv_areas" value="A Block OK" /> A Block OK</label>
+          <label><input type="checkbox" name="cctv_areas" value="B Block OK" /> B Block OK</label>
+          <label><input type="checkbox" name="cctv_areas" value="Boys Hostel OK" /> Boys Hostel OK</label>
+          <label><input type="checkbox" name="cctv_areas" value="Girls Hostel OK" /> Girls Hostel OK</label>
+          <label><input type="checkbox" name="cctv_areas" value="E Block OK" /> E Block OK</label>
+        </div>
+
+        <label>Availability — Medical & Emergency</label>
+        <div class="form-check-group" role="radiogroup" aria-label="Medical availability">
+          <label><input type="checkbox" name="availability" value="Mental health nurse available" /> Mental health nurse available</label>
+          <label><input type="checkbox" name="availability" value="Doctor available" /> Doctor available</label>
+          <label><input type="checkbox" name="availability" value="Pharmacy available" /> Pharmacy available</label>
+          <label><input type="checkbox" name="availability" value="Ambulance available" /> Ambulance available</label>
+        </div>
+
+        <label>Safety Systems (Yes/No)</label>
+        <div class="form-check-group" aria-label="Safety systems">
+          <label><input type="checkbox" name="safety_systems" value="Lift working" /> Lift working</label>
+          <label><input type="checkbox" name="safety_systems" value="Electricity switched off" /> Electricity switched off</label>
+          <label><input type="checkbox" name="safety_systems" value="Gas switched off" /> Gas switched off</label>
+          <label><input type="checkbox" name="safety_systems" value="Water gate valve off" /> Water gate valve off</label>
+        </div>
+
+        <label>Lab & Cylinder Safety</label>
+        <div class="form-check-group" aria-label="Lab cylinder safety">
+          <label><input type="checkbox" name="lab_safety" value="Pharmacy lab safety & cylinders OK" /> Pharmacy lab safety & cylinders OK</label>
+          <label><input type="checkbox" name="lab_safety" value="Nursing lab safety & cylinders OK" /> Nursing lab safety & cylinders OK</label>
+        </div>
+
+        <label>Canteen / Food Safety</label>
+        <div class="form-check-group" aria-label="Canteen safety">
+          <label><input type="checkbox" name="canteen" value="Mess cylinder checked" /> Mess cylinder checked</label>
+          <label><input type="checkbox" name="canteen" value="External canteen cylinder checked" /> External canteen cylinder checked</label>
+          <label><input type="checkbox" name="canteen" value="Food hygiene OK" /> Food hygiene OK</label>
+        </div>
+
+        <label>General Campus Safety Checks</label>
+        <div class="form-check-group" aria-label="General campus safety">
+          <label><input type="checkbox" name="campus_checks" value="Floor duty completed" /> Floor duty completed</label>
+          <label><input type="checkbox" name="campus_checks" value="CCTV monitoring done" /> CCTV monitoring done</label>
+          <label><input type="checkbox" name="campus_checks" value="Security gate active" /> Security gate active</label>
+          <label><input type="checkbox" name="campus_checks" value="Electricity safety OK" /> Electricity safety OK</label>
+          <label><input type="checkbox" name="campus_checks" value="Fire safety OK" /> Fire safety OK</label>
+          <label><input type="checkbox" name="campus_checks" value="Gym/Ground maintained" /> Gym/Ground maintained</label>
+        </div>
+
+        <label>Notes (short)</label>
+        <input type="text" class="input-field" id="daily_notes" placeholder="Enter short notes / remarks" />
+
+        <button type="button" class="submit-btn" data-report="daily">Submit Daily Safety Report</button>
+      </div>
+
+      <!-- WEEKLY (simple placeholder section in PDF style; you can expand fields if needed) -->
+      <div id="weekly" class="form-section" aria-hidden="true" style="display:none">
+        <h3>WEEKLY CHECKLIST</h3>
+        <label>Weekly Summary / Observations</label>
+        <input type="text" class="input-field" id="weekly_summary" placeholder="Weekly summary or action items" />
+        <label>Any incidents this week?</label>
+        <div class="form-check-group" role="radiogroup" aria-label="Weekly incidents">
+          <label><input type="radio" name="weekly_incident" value="Yes" /> Yes</label>
+          <label><input type="radio" name="weekly_incident" value="No" /> No</label>
+        </div>
+        <button type="button" class="submit-btn" data-report="weekly">Submit Weekly Safety Report</button>
+      </div>
+
+      <!-- MONTHLY (keeps PDF structure for monthly checks if any) -->
+      <div id="monthly" class="form-section" aria-hidden="false" style="display:block">
+        <h3>MONTHLY CHECKLIST</h3>
+        <label>Monthly safety audit completed?</label>
+        <div class="form-check-group" role="radiogroup" aria-label="Monthly audit">
+          <label><input type="radio" name="monthly_audit" value="Yes" /> Yes</label>
+          <label><input type="radio" name="monthly_audit" value="No" /> No</label>
+        </div>
+
+        <label>Major corrective actions taken (short)</label>
+        <input type="text" class="input-field" id="monthly_actions" placeholder="Describe corrective actions" />
+
+        <label>Training / Drills conducted this month?</label>
+        <div class="form-check-group" role="radiogroup" aria-label="Monthly drills">
+          <label><input type="radio" name="monthly_drill" value="Yes" /> Yes</label>
+          <label><input type="radio" name="monthly_drill" value="No" /> No</label>
+        </div>
+
+        <button type="button" class="submit-btn" data-report="monthly">Submit Monthly Safety Report</button>
+      </div>
+
+      <!-- YEARLY (summary placeholder) -->
+      <div id="yearly" class="form-section" aria-hidden="true" style="display:none">
+        <h3>YEARLY CHECKLIST</h3>
+        <label>Annual safety review completed?</label>
+        <div class="form-check-group" role="radiogroup" aria-label="Yearly review">
+          <label><input type="radio" name="yearly_review" value="Yes" /> Yes</label>
+          <label><input type="radio" name="yearly_review" value="No" /> No</label>
+        </div>
+
+        <label>Major yearly improvements / investments</label>
+        <input type="text" class="input-field" id="yearly_invest" placeholder="e.g. new extinguishers, CCTV upgrade, ambulance service" />
+
+        <button type="button" class="submit-btn" data-report="yearly">Submit Yearly Safety Report</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // tabs wiring
+    document.addEventListener("DOMContentLoaded", function(){
+      document.querySelectorAll(".freq-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".freq-btn").forEach(b=>b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-target") || "monthly";
+          document.querySelectorAll(".form-section").forEach(s => {
+            s.style.display = s.id === target ? "block" : "none";
+            s.setAttribute("aria-hidden", s.id === target ? "false" : "true");
+          });
+          try { history.replaceState(null,"","#"+target); } catch(e){}
+        });
+      });
+      // default to monthly or hash
+      const initial = window.location.hash.substring(1) || "monthly";
+      const defBtn = document.querySelector(`.freq-btn[data-target="${initial}"]`);
+      if(defBtn) defBtn.click(); else document.querySelector('.freq-btn[data-target="monthly"]').click();
+
+      // submit handlers
+      document.querySelectorAll('.submit-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=> submitFormData(btn.getAttribute('data-report')));
+      });
+    });
+
+    // collect data from a section and POST to backend
+    async function submitFormData(reportType){
+      const container = document.getElementById(reportType);
+      if(!container) return alert("Section not found.");
+      const inputs = Array.from(container.querySelectorAll('input, select, textarea'));
+      const data = {};
+      inputs.forEach(el=>{
+        // prefer el.name, fallback to id, fallback to placeholder
+        const key = el.name || el.id || (el.placeholder? el.placeholder.substring(0,30) : null);
+        if(!key) return;
+        if(el.type === 'radio'){ if(el.checked) data[el.name] = el.value; return; }
+        if(el.type === 'checkbox'){ if(!data[el.name]) data[el.name]=[]; if(el.checked) data[el.name].push(el.value); return; }
+        data[key] = el.value;
+      });
+
+      console.log("Collected:", reportType, data);
+      try{
+        const res = await fetch('/submit-report', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({reportType,data})});
+        let json;
+        try{ json = await res.json(); }catch(e){ json = { message: 'Submitted (no JSON response)' } }
+        alert(json.message || 'Report submitted successfully.');
+      }catch(err){
+        console.error(err);
+        alert('Error submitting — ensure /submit-report exists.');
+      }
+    }
+  </script>
+</body>
+</html>

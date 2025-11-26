@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics Report</title>
+    <style>
+        /* MODERN RESET & FONTS */
+        body {
+            font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Teal Gradient Background */
+            background: linear-gradient(135deg, #094a57 0%, #00838f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            background-color: #263238; /* Dark Slate Grey */
+            color: white;
+            width: 100%;
+            padding: 15px 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+            
+            /* Flexbox for Left & Right Alignment */
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 3px solid #00bcd4; /* Cyan Line */
+        }
+
+        /* Common Logo Image Style */
+        .logo-img {
+            height: 50px; /* Adjust logo size */
+            width: auto;
+            object-fit: contain;
+            border-radius: 4px; /* Chinna curve nalla irukum */
+        }
+
+        /* Left Side (College Logo + Name) */
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Space between logo and text */
+        }
+        .header-left .text-content {
+            display: flex;
+            flex-direction: column;
+        }
+        .header-left h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+        .header-left h3 {
+            margin: 0;
+            font-size: 12px;
+            font-weight: normal;
+            color: #b0bec5;
+            letter-spacing: 1px;
+        }
+
+        /* Right Side (Aakam Logo + Name) */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: right;
+        }
+        .header-right .text-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end; /* Align text to right */
+        }
+        .header-right h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+        }
+        .header-right span {
+            font-size: 12px;
+            color: #cfd8dc;
+            display: block;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); 
+            border-top: 5px solid #00838f;
+        }
+
+        /* SECTION TITLES */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #006064;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0f7fa;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* FREQUENCY BUTTONS */
+        .freq-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .freq-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background-color: #eceff1;
+            color: #455a64;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .freq-btn:hover {
+            background-color: #cfd8dc;
+        }
+
+        .freq-btn.active {
+            background-color: #00838f;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 131, 143, 0.3);
+        }
+
+        /* FORMS SECTION */
+        .form-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Inputs */
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: 600;
+            color: #37474f;
+            font-size: 14px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #cfd8dc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 15px;
+            background-color: #fafafa;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #00838f;
+            background-color: #fff;
+            box-shadow: 0 0 5px rgba(0, 131, 143, 0.2);
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            margin-top: 30px;
+            width: 100%;
+            padding: 14px;
+            background-color: #006064;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #004d40;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <img src="favicon.ico" alt="College Logo" class="logo-img">
+        <div class="text-content">
+          <h1>SRI SHANMUGHA</h1>
+          <h3>EDUCATIONAL INSTITUTIONS</h3>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button
+          type="button"
+          onclick="window.location.href='/'"
+          style="
+            margin-right: 16px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #111827;
+            font-size: 12px;
+            cursor: pointer;
+          "
+        >
+          ← Back
+        </button>
+        <div class="text-content">
+          <h2>aakam 360</h2>
+          <span>innovate and inspire</span>
+        </div>
+        <img src="aakam360_logo.jpeg" alt="Aakam 360 Logo" class="logo-img">
+      </div>
+    </header>
+
+    <div class="container">
+
+      <div class="section-title">Select Frequency</div>
+      <div class="freq-buttons">
+        <button class="freq-btn" onclick="openTab('daily')">Daily</button>
+        <button class="freq-btn" onclick="openTab('monthly')">Monthly</button>
+        <button class="freq-btn" onclick="openTab('semester')">Semester</button>
+        <button class="freq-btn"
+          onclick="openTab('halfyearly')">Half-Yearly</button>
+        <button class="freq-btn" onclick="openTab('yearly')">Yearly</button>
+      </div>
+
+      <div id="forms-container">
+
+        <div id="daily" class="form-section">
+          <h3>Daily Activity Report</h3>
+          <label>Select Activity:</label>
+          <select class="input-field">
+            <option>Daily Classes</option>
+          </select>
+          <label>Number of Classes Scheduled Today:</label>
+          <input type="number" class="input-field" placeholder="Enter count">
+          <label>Number of Classes Actually Conducted:</label>
+          <input type="number" class="input-field" placeholder="Enter count">
+          <label>Upload Class Report:</label>
+          <input type="file" class="input-field">
+          <button class="submit-btn" onclick="submitForm('daily')">Submit Daily
+            Report</button>
+        </div>
+
+        <div id="monthly" class="form-section">
+          <h3>Monthly Activity Report</h3>
+          <label>Select Activity:</label>
+          <select class="input-field">
+            <option disabled selected>-- Select an Activity --</option>
+            <option>Log Books</option>
+            <option>CoE Review</option>
+            <option>Events Report Review</option>
+            <option>Clinical Internship</option>
+            <option>Newsletter Review</option>
+            <option>Postal Department Review</option>
+            <option>Clinical Tie-Up</option>
+            <option>Communicative English</option>
+            <option>IQAC Review</option>
+            <option>Labs Review</option>
+            <option>Purchase Department Review</option>
+            <option>FDP Internal</option>
+            <option>Fees Follow-up Review</option>
+            <option>Dream Dias</option>
+            <option>Student Affairs Review</option>
+            <option>Alumni Network & Meetings</option>
+            <option>Roadmap Review</option>
+            <option>Mentor-Mentee Review</option>
+            <option>Timesheet Review</option>
+            <option>Faculty Affairs Review</option>
+          </select>
+          <label>No. of reviews completed:</label>
+          <input type="number" class="input-field" placeholder="Enter number">
+          <label>No. of pending items:</label>
+          <input type="number" class="input-field" placeholder="Enter number">
+          <label>No. of students/faculty involved:</label>
+          <input type="number" class="input-field" placeholder="Enter number">
+          <label>Upload Documentation:</label>
+          <input type="file" class="input-field">
+          <button class="submit-btn" onclick="submitForm('monthly')">Submit
+            Monthly Report</button>
+        </div>
+
+        <div id="semester" class="form-section">
+          <h3>Semester Activity Report</h3>
+          <label>Select Activity:</label>
+          <select class="input-field">
+            <option disabled selected>-- Select an Activity --</option>
+            <option>Stationery Stock Verification</option>
+            <option>Course File</option>
+            <option>Time Table</option>
+            <option>CC/EC/AC/DAB/DOS Meetings</option>
+            <option>Credit Mapping</option>
+            <option>Lab Stock Verification</option>
+            <option>Workload Review</option>
+          </select>
+          <label>No. of documents prepared:</label>
+          <input type="number" class="input-field" placeholder="Enter count">
+          <label>No. of meetings conducted:</label>
+          <input type="number" class="input-field" placeholder="Enter count">
+          <label>Upload Course Files/Minutes/Stock Sheets:</label>
+          <input type="file" class="input-field">
+          <button class="submit-btn" onclick="submitForm('semester')">Submit
+            Semester Report</button>
+        </div>
+
+        <div id="halfyearly" class="form-section">
+          <h3>Half-Yearly Activity Report</h3>
+          <label>Select Activity:</label>
+          <select class="input-field">
+            <option disabled selected>-- Select an Activity --</option>
+            <option>Result Analysis</option>
+            <option>Parents Meeting</option>
+            <option>H-Index</option>
+            <option>NPTEL</option>
+            <option>RSD Review</option>
+          </select>
+          <label>No. of students involved:</label>
+          <input type="number" class="input-field" placeholder="Enter count">
+          <label>No. of faculty involved:</label>
+          <input type="number" class="input-field" placeholder="Enter count">
+          <label>No. of analysis reports prepared:</label>
+          <input type="number" class="input-field" placeholder="Enter count">
+          <label>Upload Supporting Analysis / Reports:</label>
+          <input type="file" class="input-field">
+          <button class="submit-btn" onclick="submitForm('halfyearly')">Submit
+            Half-Yearly Report</button>
+        </div>
+
+        <div id="yearly" class="form-section">
+          <h3>Yearly Activity Report</h3>
+          <label>Select Activity:</label>
+          <select class="input-field">
+            <option disabled selected>-- Select an Activity --</option>
+            <option>Onboarding & Offboarding Staff</option>
+            <option>Budget (Academic)</option>
+            <option>Holiday Calendar</option>
+            <option>Ragunath Program</option>
+            <option>Saravana Perumal Program</option>
+          </select>
+          <label>No. of staff onboarded/relieved:</label>
+          <input type="number" class="input-field" placeholder="Enter count">
+          <label>No. of programs completed:</label>
+          <input type="number" class="input-field" placeholder="Enter count">
+          <label>Upload Yearly Reports/Documents:</label>
+          <input type="file" class="input-field">
+          <button class="submit-btn" onclick="submitForm('yearly')">Submit
+            Yearly Report</button>
+        </div>
+
+      </div>
+    </div>
+
+    <script>
+        // 1. Tab Switch Logic
+        function openTab(tabName) {
+            // Buttons highlight logic
+            document.querySelectorAll('.freq-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Forms toggle logic
+            document.querySelectorAll('.form-section').forEach(form => form.style.display = 'none');
+            const selectedForm = document.getElementById(tabName);
+            if (selectedForm) {
+                selectedForm.style.display = 'block';
+            }
+        }
+
+        // 2. Submit Logic (New Update)
+        function submitForm(reportType) {
+            // Get the specific form container
+            const formContainer = document.getElementById(reportType);
+            const inputs = formContainer.querySelectorAll('input, select');
+            let formData = {};
+
+            // Loop through all inputs and get values
+            inputs.forEach(input => {
+                // Label text-a key-a vechukalam (Simple hack)
+                let label = input.previousElementSibling ? input.previousElementSibling.innerText : input.placeholder;
+                formData[label] = input.value;
+            });
+
+            console.log("Sending Data...", formData);
+
+            // Send to Server (Backend)
+            fetch('/submit-report', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    reportType: reportType,
+                    data: formData
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message); // Success Alert
+                console.log("Server Response:", data);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Error macha! Server run aagudha nu check pannu.");
+            });
+        }
+    </script>
+
+  </body>
+</html>

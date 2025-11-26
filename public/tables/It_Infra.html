@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Infra Report</title>
+    <style>
+      /* MODERN RESET & FONTS (From Original File) */
+      body {
+        font-family: "Segoe UI", "Roboto", Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        /* Teal Gradient Background */
+        background: linear-gradient(135deg, #094a57 0%, #00838f 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* --- HEADER SECTION --- (From Original File) */
+      header {
+        background-color: #263238; /* Dark Slate Grey */
+        color: white;
+        width: 100%;
+        padding: 15px 40px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        box-sizing: border-box;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid #00bcd4; /* Cyan Line */
+      }
+
+      .logo-img {
+        height: 50px;
+        width: auto;
+        object-fit: contain;
+        border-radius: 4px;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .header-left .text-content {
+        display: flex;
+        flex-direction: column;
+      }
+      .header-left h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #ffffff;
+        line-height: 1.2;
+      }
+      .header-left h3 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: normal;
+        color: #b0bec5;
+        letter-spacing: 1px;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-align: right;
+      }
+      .header-right .text-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+      .header-right h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        color: white;
+      }
+      .header-right span {
+        font-size: 12px;
+        color: #cfd8dc;
+        display: block;
+      }
+
+      /* --- MAIN CONTAINER --- (Reverted to 800px max-width) */
+      .container {
+        width: 90%;
+        max-width: 800px; /* Key change: narrower container */
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        border-top: 5px solid #00838f;
+      }
+
+      /* SECTION TITLES */
+      .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #006064;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #e0f7fa;
+        padding-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      /* FREQUENCY BUTTONS */
+      .freq-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      .freq-btn {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        background-color: #eceff1;
+        color: #455a64;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .freq-btn:hover {
+        background-color: #cfd8dc;
+      }
+
+      .freq-btn.active {
+        background-color: #00838f;
+        color: white;
+        box-shadow: 0 4px 8px rgba(0, 131, 143, 0.3);
+      }
+
+      /* FORMS SECTION */
+      .form-section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      /* Inputs */
+      label {
+        display: block;
+        margin-top: 18px;
+        font-weight: 600;
+        color: #37474f;
+        font-size: 14px;
+      }
+
+      /* Input, Select, and Radio/Checkbox wrapper base style */
+      .input-field,
+      .input-select,
+      .form-check-group {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border: 1px solid #cfd8dc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 15px;
+        background-color: #fafafa;
+        display: flex; /* Make radio/checkbox groups horizontal */
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .input-field:focus,
+      .input-select:focus {
+        outline: none;
+        border-color: #00838f;
+        background-color: #fff;
+        box-shadow: 0 0 5px rgba(0, 131, 143, 0.2);
+      }
+
+      /* Special styling for checkboxes/radios inside the box */
+      .form-check-group label {
+        margin-top: 0;
+        font-weight: normal;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        padding: 0;
+        color: #37474f;
+      }
+
+      .form-check-group input[type="radio"],
+      .form-check-group input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+      }
+
+      /* SUBMIT BUTTON */
+      .submit-btn {
+        margin-top: 30px;
+        width: 100%;
+        padding: 14px;
+        background-color: #006064;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: background 0.3s;
+      }
+      .submit-btn:hover {
+        background-color: #004d40;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <img src="favicon.ico" alt="College Logo" class="logo-img" />
+        <div class="text-content">
+          <h1>SRI SHANMUGHA</h1>
+          <h3>EDUCATIONAL INSTITUTIONS</h3>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button
+          type="button"
+          onclick="window.location.href='/'"
+          style="
+            margin-right: 16px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #111827;
+            font-size: 12px;
+            cursor: pointer;
+          "
+        >
+          Back
+        </button>
+        <div class="text-content">
+          <h2>aakam 360</h2>
+          <span>innovate and inspire</span>
+        </div>
+        <img src="aakam360_logo.jpeg" alt="Aakam 360 Logo" class="logo-img" />
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="section-title">IT INFRA Report</div>
+
+      <div class="freq-buttons" role="tablist" aria-label="Report frequency tabs">
+        <button type="button" class="freq-btn" data-target="daily">1. Daily</button>
+        <button type="button" class="freq-btn active" data-target="monthly">2. Monthly</button>
+      </div>
+
+      <div id="forms-container">
+        <div id="daily" class="form-section" aria-hidden="true" style="display:none;">
+          <h3>DAILY ACTIVITY</h3>
+
+          <label>Working Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Working status">
+            <label for="daily-working">
+              <input type="radio" id="daily-working" name="daily-working-status" value="Working" />
+              Working
+            </label>
+            <label for="daily-not-working">
+              <input type="radio" id="daily-not-working" name="daily-working-status" value="Not Working" />
+              Not Working
+            </label>
+          </div>
+
+          <label for="hostel-biometric">Hostel Biometric Count:</label>
+          <input type="number" id="hostel-biometric" class="input-field" placeholder="Enter count" />
+
+          <label for="college-biometric">College Biometric Count:</label>
+          <input type="number" id="college-biometric" class="input-field" placeholder="Enter count" />
+
+          <label>Student Biometric Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Student Biometric">
+            <label for="student-working">
+              <input type="radio" id="student-working" name="student-biometric" value="Working" />
+              Working
+            </label>
+            <label for="student-not-working">
+              <input type="radio" id="student-not-working" name="student-biometric" value="Not Working" />
+              Not Working
+            </label>
+          </div>
+
+          <label>Employee Biometric Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Employee Biometric">
+            <label for="employee-working">
+              <input type="radio" id="employee-working" name="employee-biometric" value="Working" />
+              Working
+            </label>
+            <label for="employee-not-working">
+              <input type="radio" id="employee-not-working" name="employee-biometric" value="Not Working" />
+              Not Working
+            </label>
+          </div>
+
+          <label>Network Working Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Network status">
+            <label for="network-working">
+              <input type="radio" id="network-working" name="network-status" value="Working" />
+              Working
+            </label>
+            <label for="network-not-working">
+              <input type="radio" id="network-not-working" name="network-status" value="Not Working" />
+              Not Working
+            </label>
+          </div>
+
+          <label>Network Issues Report:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Network issues">
+            <label for="network-issues-yes">
+              <input type="radio" id="network-issues-yes" name="network-issues" value="Yes" />
+              Yes
+            </label>
+            <label for="network-issues-no">
+              <input type="radio" id="network-issues-no" name="network-issues" value="No" />
+              No
+            </label>
+          </div>
+
+          <label>Printer Issue Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Printer issues">
+            <label for="printer-issues-yes">
+              <input type="radio" id="printer-issues-yes" name="printer-issues" value="Issues" />
+              Issues
+            </label>
+            <label for="printer-issues-no">
+              <input type="radio" id="printer-issues-no" name="printer-issues" value="No Issues" />
+              No Issues
+            </label>
+          </div>
+
+          <label>CCTV Issue Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="CCTV issues">
+            <label for="cctv-issues-yes">
+              <input type="radio" id="cctv-issues-yes" name="cctv-issues" value="Issues" />
+              Issues
+            </label>
+            <label for="cctv-issues-no">
+              <input type="radio" id="cctv-issues-no" name="cctv-issues" value="No Issues" />
+              No Issues
+            </label>
+          </div>
+
+          <button type="button" class="submit-btn" data-report="daily">Submit Daily IT Report</button>
+        </div>
+
+        <div id="monthly" class="form-section" aria-hidden="false" style="display:block">
+          <h3>MONTHLY ACTIVITY</h3>
+
+          <label>Internet Bandwidth Amount Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Bandwidth amount">
+            <label for="band-paid">
+              <input type="radio" id="band-paid" name="band-status" value="Paid" />
+              Paid
+            </label>
+            <label for="band-not-paid">
+              <input type="radio" id="band-not-paid" name="band-status" value="Not Paid" />
+              Not Paid
+            </label>
+            <label for="band-pending">
+              <input type="radio" id="band-pending" name="band-status" value="Pending" />
+              Pending
+            </label>
+          </div>
+
+          <label>Internet Bandwidth Speed:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Bandwidth speed">
+            <label for="speed-low">
+              <input type="radio" id="speed-low" name="band-speed" value="Low" />
+              Low
+            </label>
+            <label for="speed-medium">
+              <input type="radio" id="speed-medium" name="band-speed" value="Medium" />
+              Medium
+            </label>
+            <label for="speed-high">
+              <input type="radio" id="speed-high" name="band-speed" value="High" />
+              High
+            </label>
+          </div>
+
+          <label>Internet Bills Tracking:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Bills tracking">
+            <label for="bills-updated">
+              <input type="radio" id="bills-updated" name="bills-tracking" value="Updated" />
+              Updated
+            </label>
+            <label for="bills-pending">
+              <input type="radio" id="bills-pending" name="bills-tracking" value="Pending" />
+              Pending
+            </label>
+            <label for="bills-not-updated">
+              <input type="radio" id="bills-not-updated" name="bills-tracking" value="Not Updated" />
+              Not Updated
+            </label>
+          </div>
+
+          <label>VOIP Working Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="VOIP">
+            <label for="voip-working">
+              <input type="radio" id="voip-working" name="voip-status" value="Working" />
+              Working
+            </label>
+            <label for="voip-partial">
+              <input type="radio" id="voip-partial" name="voip-status" value="Partial" />
+              Partial
+            </label>
+            <label for="voip-not-working">
+              <input type="radio" id="voip-not-working" name="voip-status" value="Not Working" />
+              Not Working
+            </label>
+          </div>
+
+          <label>Printer Complaints Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Printer complaints">
+            <label for="printer-comp-working">
+              <input type="radio" id="printer-comp-working" name="printer-complaints" value="Working" />
+              Working
+            </label>
+            <label for="printer-comp-not-used">
+              <input type="radio" id="printer-comp-not-used" name="printer-complaints" value="Not Used" />
+              Not Used
+            </label>
+            <label for="printer-comp-issue">
+              <input type="radio" id="printer-comp-issue" name="printer-complaints" value="Issue" />
+              Issue
+            </label>
+          </div>
+
+          <label>New Purchases List:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="New purchases">
+            <label for="purchase-yes">
+              <input type="radio" id="purchase-yes" name="new-purchases" value="Yes" />
+              Yes
+            </label>
+            <label for="purchase-planned">
+              <input type="radio" id="purchase-planned" name="new-purchases" value="Planned" />
+              Planned
+            </label>
+            <label for="purchase-no">
+              <input type="radio" id="purchase-no" name="new-purchases" value="No" />
+              No
+            </label>
+          </div>
+
+          <label>CCTV Purchase Blind spots Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="CCTV blindspots">
+            <label for="cctv-fixed">
+              <input type="radio" id="cctv-fixed" name="cctv-blindspots" value="Fixed" />
+              Fixed
+            </label>
+            <label for="cctv-not-fixed">
+              <input type="radio" id="cctv-not-fixed" name="cctv-blindspots" value="Not Fixed" />
+              Not Fixed
+            </label>
+          </div>
+
+          <label>Wireless Dongle Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Dongle">
+            <label for="dongle-working">
+              <input type="radio" id="dongle-working" name="dongle-status" value="Working" />
+              Working
+            </label>
+            <label for="dongle-not-working">
+              <input type="radio" id="dongle-not-working" name="dongle-status" value="Not Working" />
+              Not Working
+            </label>
+          </div>
+
+          <label>Computer Purchase Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Computer purchase">
+            <label for="comp-completed">
+              <input type="radio" id="comp-completed" name="comp-purchase" value="Completed" />
+              Completed
+            </label>
+            <label for="comp-not-completed">
+              <input type="radio" id="comp-not-completed" name="comp-purchase" value="Not Completed" />
+              Not completed
+            </label>
+            <label for="comp-pending">
+              <input type="radio" id="comp-pending" name="comp-purchase" value="Pending" />
+              Pending
+            </label>
+          </div>
+
+          <label>Printer Purchase Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Printer purchase">
+            <label for="printer-p-completed">
+              <input type="radio" id="printer-p-completed" name="printer-purchase" value="Completed" />
+              Completed
+            </label>
+            <label for="printer-p-not-completed">
+              <input type="radio" id="printer-p-not-completed" name="printer-purchase" value="Not Completed" />
+              Not completed
+            </label>
+            <label for="printer-p-pending">
+              <input type="radio" id="printer-p-pending" name="printer-purchase" value="Pending" />
+              Pending
+            </label>
+          </div>
+
+          <label>Stock Maintenance Inventory Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Stock maintenance">
+            <label for="stock-updated">
+              <input type="radio" id="stock-updated" name="stock-maintenance" value="Updated" />
+              Updated
+            </label>
+            <label for="stock-not-updated">
+              <input type="radio" id="stock-not-updated" name="stock-maintenance" value="Not Updated" />
+              Not Updated
+            </label>
+          </div>
+
+          <label>Video Camera Maintenance Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Video maintenance">
+            <label for="video-completed">
+              <input type="radio" id="video-completed" name="video-maintenance" value="Completed" />
+              Completed
+            </label>
+            <label for="video-not-completed">
+              <input type="radio" id="video-not-completed" name="video-maintenance" value="Not Completed" />
+              Not completed
+            </label>
+            <label for="video-pending">
+              <input type="radio" id="video-pending" name="video-maintenance" value="Pending" />
+              Pending
+            </label>
+          </div>
+
+          <label>Amplifier Speaker Maintenance Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Amplifier maintenance">
+            <label for="amp-completed">
+              <input type="radio" id="amp-completed" name="amp-maintenance" value="Completed" />
+              Completed
+            </label>
+            <label for="amp-not-completed">
+              <input type="radio" id="amp-not-completed" name="amp-maintenance" value="Not Completed" />
+              Not completed
+            </label>
+            <label for="amp-pending">
+              <input type="radio" id="amp-pending" name="amp-maintenance" value="Pending" />
+              Pending
+            </label>
+          </div>
+
+          <label>Podium Mic Maintenance Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Podium mic maintenance">
+            <label for="pod-completed">
+              <input type="radio" id="pod-completed" name="pod-maintenance" value="Completed" />
+              Completed
+            </label>
+            <label for="pod-not-completed">
+              <input type="radio" id="pod-not-completed" name="pod-maintenance" value="Not Completed" />
+              Not completed
+            </label>
+            <label for="pod-pending">
+              <input type="radio" id="pod-pending" name="pod-maintenance" value="Pending" />
+              Pending
+            </label>
+          </div>
+
+          <label>Computer Service Maintenance Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Computer service maintenance">
+            <label for="comp-serv-completed">
+              <input type="radio" id="comp-serv-completed" name="comp-service" value="Completed" />
+              Completed
+            </label>
+            <label for="comp-serv-not-completed">
+              <input type="radio" id="comp-serv-not-completed" name="comp-service" value="Not Completed" />
+              Not completed
+            </label>
+            <label for="comp-serv-pending">
+              <input type="radio" id="comp-serv-pending" name="comp-service" value="Pending" />
+              Pending
+            </label>
+          </div>
+
+          <label>Network Status Check:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Network check">
+            <label for="net-good">
+              <input type="radio" id="net-good" name="network-check" value="Good" />
+              Good
+            </label>
+            <label for="net-down">
+              <input type="radio" id="net-down" name="network-check" value="Down" />
+              Down
+            </label>
+            <label for="net-issues">
+              <input type="radio" id="net-issues" name="network-check" value="Issues" />
+              Issues
+            </label>
+          </div>
+
+          <label>Server Status Check:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Server check">
+            <label for="server-running">
+              <input type="radio" id="server-running" name="server-check" value="Running" />
+              Running
+            </label>
+            <label for="server-down">
+              <input type="radio" id="server-down" name="server-check" value="Down" />
+              Down
+            </label>
+            <label for="server-maintenance">
+              <input type="radio" id="server-maintenance" name="server-check" value="Maintenance" />
+              Maintenance
+            </label>
+          </div>
+
+          <label>Data Status Check:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Data check">
+            <label for="data-secured">
+              <input type="radio" id="data-secured" name="data-check" value="Secured" />
+              Secured
+            </label>
+            <label for="data-updated">
+              <input type="radio" id="data-updated" name="data-check" value="Updated" />
+              Updated
+            </label>
+            <label for="data-issued">
+              <input type="radio" id="data-issued" name="data-check" value="Issued" />
+              Issued
+            </label>
+          </div>
+
+          <label>Biometric Device Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Biometric devices">
+            <label for="bio-working">
+              <input type="radio" id="bio-working" name="bio-device-status" value="Working" />
+              Working
+            </label>
+            <label for="bio-issues">
+              <input type="radio" id="bio-issues" name="bio-device-status" value="Issues" />
+              Issues
+            </label>
+            <label for="bio-not-working">
+              <input type="radio" id="bio-not-working" name="bio-device-status" value="Not Working" />
+              Not Working
+            </label>
+          </div>
+
+          <label>Wifi Status Check:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="WiFi check">
+            <label for="wifi-good">
+              <input type="radio" id="wifi-good" name="wifi-check" value="Good" />
+              Good
+            </label>
+            <label for="wifi-down">
+              <input type="radio" id="wifi-down" name="wifi-check" value="Down" />
+              Down
+            </label>
+            <label for="wifi-issues">
+              <input type="radio" id="wifi-issues" name="wifi-check" value="Issues" />
+              Issues
+            </label>
+          </div>
+
+          <label>Landline Mobile Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Landline/mobile">
+            <label for="landline-working"> <input type="radio" id="landline-working" name="landline-status" value="Working" /> Working </label>
+            <label for="landline-not-used"> <input type="radio" id="landline-not-used" name="landline-status" value="Not Used" /> Not Used </label>
+            <label for="landline-issue"> <input type="radio" id="landline-issue" name="landline-status" value="Issue" /> Issue </label>
+          </div>
+
+          <label>Projector Screen Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Projector">
+            <label for="proj-working"> <input type="radio" id="proj-working" name="projector-status" value="Working" /> Working </label>
+            <label for="proj-not-used"> <input type="radio" id="proj-not-used" name="projector-status" value="Not Used" /> Not Used </label>
+            <label for="proj-issue"> <input type="radio" id="proj-issue" name="projector-status" value="Issue" /> Issue </label>
+          </div>
+
+          <label>Electronics Waste Management Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Waste management">
+            <label for="waste-managed"> <input type="radio" id="waste-managed" name="waste-management" value="Managed" /> Managed </label>
+            <label for="waste-pickup"> <input type="radio" id="waste-pickup" name="waste-management" value="Need Pickup" /> Need Pickup </label>
+            <label for="waste-not-managed"> <input type="radio" id="waste-not-managed" name="waste-management" value="Not Managed" /> Not Managed </label>
+          </div>
+
+          <label>Software License Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Software license">
+            <label for="license-active"><input type="radio" id="license-active" name="license-status" value="Active" /> Active</label>
+            <label for="license-renewal"><input type="radio" id="license-renewal" name="license-status" value="Renewal Due" /> Renewal Due</label>
+            <label for="license-expired"><input type="radio" id="license-expired" name="license-status" value="Expired" /> Expired</label>
+          </div>
+
+          <div class="section-title" style="margin-top: 40px;">Status & Quick Notes</div>
+
+          <label>Status:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Final status">
+            <label for="final-completed"> <input type="radio" id="final-completed" name="final-status" value="Completed" /> Completed </label>
+            <label for="final-not-completed"> <input type="radio" id="final-not-completed" name="final-status" value="Not Completed" /> Not Completed </label>
+            <label for="final-partial"> <input type="radio" id="final-partial" name="final-status" value="Partially Completed" /> Partially Completed </label>
+          </div>
+
+          <label for="final-reason">If Partially / Not Completed — short reason:</label>
+          <input id="final-reason" type="text" class="input-field" placeholder="Enter reason (optional)" />
+
+          <label>Issues faced (CFB):</label>
+          <div class="form-check-group" aria-label="Issues faced">
+            <label for="issue-biometric"> <input type="checkbox" id="issue-biometric" name="issues-faced" value="Biometric failure / mismatch" /> Biometric failure / mismatch </label>
+            <label for="issue-printer"> <input type="checkbox" id="issue-printer" name="issues-faced" value="Printer hardware/software error" /> Printer hardware/software error </label>
+            <label for="issue-network"> <input type="checkbox" id="issue-network" name="issues-faced" value="Network outage / latency" /> Network outage / latency </label>
+            <label for="issue-cctv"> <input type="checkbox" id="issue-cctv" name="issues-faced" value="CCTV recording/stream issues" /> CCTV recording/stream issues </label>
+            <label for="issue-inventory"> <input type="checkbox" id="issue-inventory" name="issues-faced" value="Inventory mismatch" /> Inventory mismatch </label>
+            <label for="issue-purchase"> <input type="checkbox" id="issue-purchase" name="issues-faced" value="Purchase delay" /> Purchase delay </label>
+            <label for="issue-license"> <input type="checkbox" id="issue-license" name="issues-faced" value="License expiry / compliance issue" /> License expiry / compliance issue </label>
+            <label for="issue-none"> <input type="checkbox" id="issue-none" name="issues-faced" value="No issues" /> No issues </label>
+          </div>
+
+          <label>Waste observed:</label>
+          <div class="form-check-group" aria-label="Waste observed">
+            <label for="waste-waiting"> <input type="checkbox" id="waste-waiting" name="waste-observed" value="Waiting (downtime)" /> Waiting (downtime) </label>
+            <label for="waste-overprocessing"> <input type="checkbox" id="waste-overprocessing" name="waste-observed" value="Overprocessing (redundant steps)" /> Overprocessing (redundant steps) </label>
+            <label for="waste-motion"> <input type="checkbox" id="waste-motion" name="waste-observed" value="Motion (unnecessary movement)" /> Motion (unnecessary movement) </label>
+            <label for="waste-rework"> <input type="checkbox" id="waste-rework" name="waste-observed" value="Rework (repeat fixes)" /> Rework (repeat fixes) </label>
+            <label for="waste-skills"> <input type="checkbox" id="waste-skills" name="waste-observed" value="Skills underutilized" /> Skills underutilized </label>
+            <label for="waste-defects"> <input type="checkbox" id="waste-defects" name="waste-observed" value="Defects (data/record errors)" /> Defects (data/record errors) </label>
+            <label for="waste-none"> <input type="checkbox" id="waste-none" name="waste-observed" value="No waste" /> No waste </label>
+          </div>
+
+          <div class="section-title" style="margin-top: 40px;">KPI & Risk</div>
+
+          <label>KPI:</label>
+          <div class="form-check-group" role="radiogroup" aria-label="KPI">
+            <label for="kpi-met"> <input type="radio" id="kpi-met" name="kpi-status" value="Systems fully functional (targets met)" /> Systems fully functional (targets met) </label>
+            <label for="kpi-minor"> <input type="radio" id="kpi-minor" name="kpi-status" value="Minor issues but functional" /> Minor issues but functional </label>
+          </div>
+
+          <button type="button" class="submit-btn" data-report="monthly">Submit Monthly IT Report</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Attach click handlers to freq buttons
+        document.querySelectorAll(".freq-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            // button active class
+            document.querySelectorAll(".freq-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const target = btn.getAttribute("data-target") || "monthly";
+            document.querySelectorAll(".form-section").forEach((s) => {
+              s.style.display = s.id === target ? "block" : "none";
+              s.setAttribute("aria-hidden", s.id === target ? "false" : "true");
+            });
+
+            // update URL hash so reload preserves selection (optional)
+            try {
+              history.replaceState(null, "", "#" + target);
+            } catch (err) { /* ignore */ }
+          });
+        });
+
+        // Default: show monthly on load (or hash if present)
+        const initialTab = window.location.hash.substring(1) || "monthly";
+        const defaultBtn = document.querySelector(`.freq-btn[data-target="${initialTab}"]`);
+        if (defaultBtn) defaultBtn.click();
+        else {
+          const monthlyBtn = document.querySelector('.freq-btn[data-target="monthly"]');
+          if (monthlyBtn) monthlyBtn.click();
+        }
+
+        // Hook up submit buttons
+        document.querySelectorAll(".submit-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const report = btn.getAttribute("data-report");
+            submitFormData(report);
+          });
+        });
+      });
+
+      // Collect form values and POST them
+      async function submitFormData(reportType) {
+        const container = document.getElementById(reportType);
+        if (!container) return alert("Form section not found.");
+
+        // collect all inputs inside the section
+        const inputs = Array.from(container.querySelectorAll("input, select, textarea"));
+        const data = {};
+
+        inputs.forEach((el) => {
+          const name = el.name || el.id || el.getAttribute("data-key") || el.placeholder || null;
+          if (!name) return;
+
+          if (el.type === "radio") {
+            if (el.checked) {
+              // For radio buttons, the key is the name attribute, simplifying storage
+              data[el.name] = el.value;
+            }
+            return;
+          }
+
+          if (el.type === "checkbox") {
+            if (!data[el.name]) data[el.name] = [];
+            if (el.checked) data[el.name].push(el.value);
+            return;
+          }
+
+          // For text, number, select, etc.
+          data[name] = el.value;
+        });
+
+        // Map common radio names to nicer labels (optional)
+        const radioKeyMap = {
+          "daily-working-status": "Daily Working Status",
+          "student-biometric": "Student Biometric Status",
+          "employee-biometric": "Employee Biometric Status",
+          "network-status": "Network Working Status",
+          "network-issues": "Network Issues Report",
+          "printer-issues": "Printer Issue Status",
+          "cctv-issues": "CCTV Issue Status",
+          "band-status": "Internet Bandwidth Amount Status",
+          "band-speed": "Internet Bandwidth Speed",
+          "bills-tracking": "Internet Bills Tracking",
+          "voip-status": "VOIP Working Status",
+          "printer-complaints": "Printer Complaints Status",
+          "new-purchases": "New Purchases List",
+          "cctv-blindspots": "CCTV Purchase Blind spots Status",
+          "dongle-status": "Wireless Dongle Status",
+          "comp-purchase": "Computer Purchase Status",
+          "printer-purchase": "Printer Purchase Status",
+          "stock-maintenance": "Stock Maintenance Inventory Status",
+          "video-maintenance": "Video Camera Maintenance Status",
+          "amp-maintenance": "Amplifier Speaker Maintenance Status",
+          "pod-maintenance": "Podium Mic Maintenance Status",
+          "comp-service": "Computer Service Maintenance Status",
+          "network-check": "Network Status Check",
+          "server-check": "Server Status Check",
+          "data-check": "Data Status Check",
+          "bio-device-status": "Biometric Device Status",
+          "wifi-check": "Wifi Status Check",
+          "landline-status": "Landline Mobile Status",
+          "projector-status": "Projector Screen Status",
+          "waste-management": "Electronics Waste Management Status",
+          "license-status": "Software License Status",
+          "final-status": "Overall Completion Status",
+          "kpi-status": "KPI Status",
+        };
+
+        let finalData = {};
+        for (const key in data) {
+          const mappedKey = radioKeyMap[key] || key;
+          finalData[mappedKey] = data[key];
+        }
+
+        console.log("Collected data for", reportType, finalData);
+
+        // POST to server (if available)
+        try {
+          const res = await fetch("/submit-report", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ reportType, data: finalData }),
+          });
+          let json;
+          try {
+            json = await res.json();
+          } catch (err) {
+            json = { message: "Submitted (no JSON response)" };
+          }
+          alert(json.message || "Report submitted successfully.");
+        } catch (err) {
+          console.error(err);
+          alert("Error submitting report — make sure the server endpoint /submit-report is available.");
+        }
+      }
+    </script>
+  </body>
+</html>

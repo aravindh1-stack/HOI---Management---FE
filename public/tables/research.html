@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Report (IT Infra Template)</title>
+    <style>
+      /* MODERN RESET & FONTS (From Original File) */
+      body {
+        font-family: "Segoe UI", "Roboto", Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        /* Teal Gradient Background */
+        background: linear-gradient(135deg, #094a57 0%, #00838f 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* --- HEADER SECTION --- (Fixed) */
+      header {
+        background-color: #263238; /* Dark Slate Grey */
+        color: white;
+        width: 100%;
+        padding: 15px 40px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        box-sizing: border-box;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid #00bcd4; /* Cyan Line */
+
+        /* fixed header */
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        backdrop-filter: blur(4px);
+      }
+
+      .logo-img {
+        height: 50px;
+        width: auto;
+        object-fit: contain;
+        border-radius: 4px;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .header-left .text-content {
+        display: flex;
+        flex-direction: column;
+      }
+      .header-left h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #ffffff;
+        line-height: 1.2;
+      }
+      .header-left h3 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: normal;
+        color: #b0bec5;
+        letter-spacing: 1px;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-align: right;
+      }
+      .header-right .text-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+      .header-right h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        color: white;
+      }
+      .header-right span {
+        font-size: 12px;
+        color: #cfd8dc;
+        display: block;
+      }
+
+      /* --- MAIN CONTAINER --- (800px max-width) */
+      .container {
+        width: 90%;
+        max-width: 800px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        border-top: 5px solid #00838f;
+
+        /* push content below fixed header */
+        margin-top: calc(40px + 80px);
+      }
+
+      @media (max-width: 680px) {
+        .container {
+          margin-top: calc(20px + 80px);
+        }
+      }
+
+      /* SECTION TITLES */
+      .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #006064;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #e0f7fa;
+        padding-bottom: 10px;
+        text-transform: uppercase;
+      }
+
+      /* FREQUENCY BUTTONS */
+      .freq-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+      }
+
+      .freq-btn {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        background-color: #eceff1;
+        color: #455a64;
+        cursor: pointer;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .freq-btn:hover {
+        background-color: #cfd8dc;
+      }
+
+      .freq-btn.active {
+        background-color: #00838f;
+        color: white;
+        box-shadow: 0 4px 8px rgba(0, 131, 143, 0.3);
+      }
+
+      /* FORMS SECTION */
+      .form-section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      /* Inputs */
+      label {
+        display: block;
+        margin-top: 18px;
+        font-weight: 600;
+        color: #37474f;
+        font-size: 14px;
+      }
+
+      /* Input, Select, and Radio/Checkbox wrapper base style */
+      .input-field,
+      .input-select,
+      .form-check-group {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border: 1px solid #cfd8dc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 15px;
+        background-color: #fafafa;
+        display: flex; /* Make radio/checkbox groups horizontal */
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .input-field:focus,
+      .input-select:focus {
+        outline: none;
+        border-color: #00838f;
+        background-color: #fff;
+        box-shadow: 0 0 5px rgba(0, 131, 143, 0.2);
+      }
+
+      /* Special styling for checkboxes/radios inside the box */
+      .form-check-group label {
+        margin-top: 0;
+        font-weight: normal;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        padding: 0;
+        color: #37474f;
+      }
+
+      .form-check-group input[type="radio"],
+      .form-check-group input[type="checkbox"] {
+        width: auto;
+        margin: 0;
+      }
+
+      /* SUBMIT BUTTON */
+      .submit-btn {
+        margin-top: 30px;
+        width: 100%;
+        padding: 14px;
+        background-color: #006064;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: background 0.3s;
+      }
+      .submit-btn:hover {
+        background-color: #004d40;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+     <header>
+      <div class="header-left">
+        <img src="favicon.ico" alt="College Logo" class="logo-img" />
+        <div class="text-content">
+          <h1>SRI SHANMUGHA</h1>
+          <h3>EDUCATIONAL INSTITUTIONS</h3>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button
+          type="button"
+          onclick="window.location.href='/'"
+          style="
+            margin-right: 16px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            color: #111827;
+            font-size: 12px;
+            cursor: pointer;
+          "
+        >
+          Back
+        </button>
+        <div class="text-content">
+          <h2>aakam 360</h2>
+          <span>innovate and inspire</span>
+        </div>
+        <img src="aakam360_logo.jpeg" alt="Aakam 360 Logo" class="logo-img" />
+      </div>
+    </header>
+
+
+    <div class="container">
+      <div class="section-title">RESEARCH</div>
+
+      <div class="freq-buttons" role="tablist" aria-label="Report frequency tabs">
+        <button type="button" class="freq-btn" data-target="weekly">Weekly</button>
+        <button type="button" class="freq-btn active" data-target="monthly">Monthly</button>
+      </div>
+
+      <div id="forms-container">
+        <!-- WEEKLY section (kept simple as PDF shows Weekly text) -->
+        <div id="weekly" class="form-section" aria-hidden="true" style="display:none;">
+          <h3>Weekly</h3>
+          <label>Note</label>
+          <input type="text" class="input-field" placeholder="Weekly notes (optional)" />
+          <button type="button" class="submit-btn" data-report="weekly">Submit Weekly Report</button>
+        </div>
+
+        <!-- MONTHLY: rebuilt to match the PDF fields exactly (labels & options) -->
+        <div id="monthly" class="form-section" aria-hidden="false" style="display:block">
+          <h3>Select Activity Type</h3>
+
+          <label>Activity (example from PDF)</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Activity type">
+            <label for="iic-events">
+              <input type="radio" id="iic-events" name="activity-type" value="IIC Events: Planning & Conducting" />
+              IIC Events: Planning & Conducting
+            </label>
+            <!-- add other activity radio options if needed -->
+          </div>
+
+          <label>No of NPTEL / NEET / JIPMER Exams</label>
+          <input id="nptel-exams" name="nptel_exams" type="number" class="input-field" placeholder="Enter number" />
+
+          <label>No of Consulting Engagements</label>
+          <input id="consulting-engagements" name="consulting_engagements" type="number" class="input-field" placeholder="Enter number" />
+
+          <label>No of Research Center Activities</label>
+          <input id="research-center" name="research_center_activities" type="number" class="input-field" placeholder="Enter number" />
+
+          <label>No of Companies Inside Campus</label>
+          <input id="companies-inside" name="companies_inside" type="number" class="input-field" placeholder="Enter number" />
+
+          <label>No of Faculty & Student Projects</label>
+          <input id="faculty-student-projects" name="faculty_student_projects" type="number" class="input-field" placeholder="Enter number" />
+
+          <label>Completion, Quality & Impact (short note)</label>
+          <input id="completion-quality-impact" name="completion_quality_impact" type="text" class="input-field" placeholder="Enter short note" />
+
+          <label>Current Status</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Current status">
+            <label for="status-completed">
+              <input type="radio" id="status-completed" name="current_status" value="Completed" />
+              Completed
+            </label>
+            <label for="status-inprogress">
+              <input type="radio" id="status-inprogress" name="current_status" value="In Progress" />
+              In Progress
+            </label>
+          </div>
+
+          <label>If delay/issue — choose applicable</label>
+          <div class="form-check-group" aria-label="Issues list">
+            <label for="issue-delay">
+              <input type="checkbox" id="issue-delay" name="issues_list" value="Delay in approvals" />
+              Delay in approvals
+            </label>
+            <label for="issue-resource">
+              <input type="checkbox" id="issue-resource" name="issues_list" value="Resource/equipment not available" />
+              Resource/equipment not available
+            </label>
+            <label for="issue-external">
+              <input type="checkbox" id="issue-external" name="issues_list" value="External body dependency (IIC/NPTEL/Companies)" />
+              External body dependency (IIC/NPTEL/Companies)
+            </label>
+            <label for="issue-facility">
+              <input type="checkbox" id="issue-facility" name="issues_list" value="Research facility not ready" />
+              Research facility not ready
+            </label>
+            <label for="issue-timeline">
+              <input type="checkbox" id="issue-timeline" name="issues_list" value="Timeline slip" />
+              Timeline slip
+            </label>
+            <label for="issue-doc">
+              <input type="checkbox" id="issue-doc" name="issues_list" value="Documentation pending" />
+              Documentation pending
+            </label>
+            <label for="issue-none">
+              <input type="checkbox" id="issue-none" name="issues_list" value="No issues" />
+              No issues
+            </label>
+          </div>
+
+          <div class="section-title" style="margin-top: 24px;">KPI & Risk (Accreditation Critical)</div>
+
+          <label>KPI Status</label>
+          <div class="form-check-group" role="radiogroup" aria-label="KPI Status">
+            <label for="kpi-event">
+              <input type="radio" id="kpi-event" name="kpi_status" value="Event conducted successfully" />
+              Event conducted successfully
+            </label>
+            <label for="kpi-research">
+              <input type="radio" id="kpi-research" name="kpi_status" value="Research outputs improved" />
+              Research outputs improved
+            </label>
+            <label for="kpi-engagements">
+              <input type="radio" id="kpi-engagements" name="kpi_status" value="Engagements executed" />
+              Engagements executed
+            </label>
+            <label for="kpi-projects">
+              <input type="radio" id="kpi-projects" name="kpi_status" value="Projects progressing on time" />
+              Projects progressing on time
+            </label>
+            <label for="kpi-collab">
+              <input type="radio" id="kpi-collab" name="kpi_status" value="Collaboration/Industry presence improved" />
+              Collaboration/Industry presence improved
+            </label>
+            <label for="kpi-not-achieved">
+              <input type="radio" id="kpi-not-achieved" name="kpi_status" value="KPI not achieved" />
+              KPI not achieved
+            </label>
+          </div>
+
+          <label>Risk Level (KRI)</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Risk Level">
+            <label for="risk-low">
+              <input type="radio" id="risk-low" name="risk_level" value="Low" />
+              Low (No risk to research compliance)
+            </label>
+            <label for="risk-medium">
+              <input type="radio" id="risk-medium" name="risk_level" value="Medium" />
+              Medium (Minor delay/concern)
+            </label>
+            <label for="risk-high">
+              <input type="radio" id="risk-high" name="risk_level" value="High" />
+              High (Affects NAAC/NBA/IIC metrics)
+            </label>
+          </div>
+
+          <div class="section-title" style="margin-top: 24px;">Support, Funding & Escalation</div>
+
+          <label>Do you need support from HOI / Management?</label>
+          <div class="form-check-group" role="radiogroup" aria-label="Need support">
+            <label for="support-yes">
+              <input type="radio" id="support-yes" name="need_support" value="Yes" />
+              Yes
+            </label>
+            <label for="support-no">
+              <input type="radio" id="support-no" name="need_support" value="No" />
+              No
+            </label>
+          </div>
+
+          <label>If Yes — Specify the support required</label>
+          <input id="support-specify" name="support_specify" type="text" class="input-field" placeholder="Funding, Lab access, Industry connection, Equipment purchase, Approval for collaboration, Manpower" />
+
+          <button type="button" class="submit-btn" data-report="monthly">Submit Monthly Research Report</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // wire up the tabs & submit logic (keeps existing behavior)
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".freq-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            document.querySelectorAll(".freq-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const target = btn.getAttribute("data-target") || "monthly";
+            document.querySelectorAll(".form-section").forEach((s) => {
+              s.style.display = s.id === target ? "block" : "none";
+              s.setAttribute("aria-hidden", s.id === target ? "false" : "true");
+            });
+            try {
+              history.replaceState(null, "", "#" + target);
+            } catch (err) { /* ignore */ }
+          });
+        });
+
+        // default tab (respect URL hash)
+        const initialTab = window.location.hash.substring(1) || "monthly";
+        const defaultBtn = document.querySelector(`.freq-btn[data-target="${initialTab}"]`);
+        if (defaultBtn) defaultBtn.click();
+        else {
+          const monthlyBtn = document.querySelector('.freq-btn[data-target="monthly"]');
+          if (monthlyBtn) monthlyBtn.click();
+        }
+
+        // submit handlers
+        document.querySelectorAll(".submit-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const report = btn.getAttribute("data-report");
+            submitFormData(report);
+          });
+        });
+      });
+
+      // collect form values inside a given section and POST (same approach as before)
+      async function submitFormData(reportType) {
+        const container = document.getElementById(reportType);
+        if (!container) return alert("Form section not found.");
+
+        const inputs = Array.from(container.querySelectorAll("input, select, textarea"));
+        const data = {};
+
+        inputs.forEach((el) => {
+          const name = el.name || el.id || el.placeholder || null;
+          if (!name) return;
+
+          if (el.type === "radio") {
+            if (el.checked) data[el.name] = el.value;
+            return;
+          }
+
+          if (el.type === "checkbox") {
+            if (!data[el.name]) data[el.name] = [];
+            if (el.checked) data[el.name].push(el.value);
+            return;
+          }
+
+          data[name] = el.value;
+        });
+
+        console.log("Collected data for", reportType, data);
+
+        // example POST (backend must accept /submit-report)
+        try {
+          const res = await fetch("/submit-report", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ reportType, data }),
+          });
+          let json;
+          try { json = await res.json(); } catch (_) { json = { message: "Submitted (no JSON response)" }; }
+          alert(json.message || "Report submitted successfully.");
+        } catch (err) {
+          console.error(err);
+          alert("Error submitting report — make sure the server endpoint /submit-report is available.");
+        }
+      }
+    </script>
+  </body>
+</html>
